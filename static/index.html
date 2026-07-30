@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claude Code Token Counter</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">◆</span>
+      <div>
+        <h1>Token Counter</h1>
+        <p class="sub">Claude Code usage &amp; API-equivalent cost</p>
+      </div>
+    </div>
+    <div class="controls">
+      <select id="project" aria-label="Project"></select>
+      <select id="range" aria-label="Date range">
+        <option value="all">All time</option>
+        <option value="30">Last 30 days</option>
+        <option value="7">Last 7 days</option>
+      </select>
+      <button id="export" title="Download the current view as CSV">⭳ CSV</button>
+      <button id="live" title="Auto-refresh every 10s to pick up live sessions" aria-pressed="false">● Live</button>
+      <button id="theme" title="Toggle theme">☾</button>
+    </div>
+  </header>
+
+  <main id="app">
+    <div id="loading" class="loading">Scanning transcripts…</div>
+    <div id="content" hidden>
+      <section class="cards" id="cards"></section>
+
+      <section class="grid2">
+        <div class="panel">
+          <h2>Daily cost</h2>
+          <div id="chart-daily" class="chart"></div>
+        </div>
+        <div class="panel">
+          <h2>Cumulative cost</h2>
+          <div id="chart-cumulative" class="chart"></div>
+        </div>
+      </section>
+
+      <section class="grid2">
+        <div class="panel">
+          <h2>Cost by model</h2>
+          <div id="chart-model" class="chart"></div>
+        </div>
+        <div class="panel">
+          <h2>Token composition</h2>
+          <div id="chart-tokens" class="chart"></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Activity heatmap <span class="muted">(UTC · hour × weekday)</span></h2>
+        <div id="chart-heatmap" class="chart"></div>
+      </section>
+
+      <section class="grid2">
+        <div class="panel">
+          <h2>Models</h2>
+          <div id="table-model" class="tablewrap"></div>
+        </div>
+        <div class="panel">
+          <h2>Agents</h2>
+          <div id="table-agent" class="tablewrap"></div>
+        </div>
+      </section>
+
+      <section class="grid2">
+        <div class="panel">
+          <h2>Top tools</h2>
+          <div id="table-tool" class="tablewrap"></div>
+        </div>
+        <div class="panel" id="panel-leaderboard" hidden>
+          <h2>Project leaderboard</h2>
+          <div id="table-leaderboard" class="tablewrap"></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Sessions <span class="muted" id="session-count"></span></h2>
+        <div id="table-session" class="tablewrap"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    Reads <code>~/.claude/projects</code> locally · no data leaves your machine ·
+    prices from <code>pricing.json</code>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
